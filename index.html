@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #eef2f3; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 320px; }
+        input { width: 80%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+        button { background: #007aff; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; width: 88%; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 25px; display: none; }
+        .temp { font-size: 42px; font-weight: bold; color: #333; margin: 10px 0; }
+        .desc { color: #666; text-transform: capitalize; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Weather Dashboard</h2>
+    <input type="text" id="cityInput" value="Warangal" placeholder="Enter city name...">
+    <button onclick="getWeather()">Check Weather</button>
+
+    <div class="result" id="weatherResult">
+        <h3 id="cityName">City</h3>
+        <div class="temp" id="cityTemp">--°C</div>
+        <div class="desc" id="cityDesc">Clear Sky</div>
+    </div>
+</div>
+
+<script>
+    async function getWeather() {
+        const city = document.getElementById('cityInput').value;
+        const resultDiv = document.getElementById('weatherResult');
+        
+        try {
+            // Using a free, open-source weather estimation API that doesn't require a private key
+            const res = await fetch(`https://open-meteo.com`);
+            const data = await res.json();
+            
+            if(data.current_weather) {
+                document.getElementById('cityName').innerText = city.toUpperCase();
+                document.getElementById('cityTemp').innerText = data.current_weather.temperature + "°C";
+                document.getElementById('cityDesc').innerText = "Wind Speed: " + data.current_weather.windspeed + " km/h";
+                resultDiv.style.display = "block";
+            }
+        } catch (error) {
+            alert("Error fetching weather data!");
+        }
+    }
+    // Run once on load
+    window.onload = getWeather;
+</script>
+
+</body>
+</html>
